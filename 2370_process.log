@@ -1,0 +1,742 @@
+2026-01-30 04:14:51,586 - INFO - 🚀 启动MCP服务器: uvx --from iflow-mcp_unstructured-io_uns_mcp uns_mcp --transport stdio
+2026-01-30 04:14:53,589 - INFO - ✅ MCP服务器启动成功
+2026-01-30 04:14:53,589 - INFO - 📤 发送请求: initialize
+2026-01-30 04:14:53,615 - ERROR - ❌ 未收到响应
+2026-01-30 04:14:53,615 - INFO - 🧹 服务器进程已清理
+
+🔄 开始测试...
+
+❌ 测试失败！请检查服务器配置和构建
+2026-01-30 04:15:10,079 - INFO - 🚀 启动MCP服务器: python3 uns_mcp/server.py
+2026-01-30 04:15:12,084 - ERROR - ❌ 服务器启动失败: Traceback (most recent call last):
+  File "/app/auto-mcp-upload/data/2370/uns_mcp/server.py", line 20, in <module>
+    from unstructured_client import UnstructuredClient
+ModuleNotFoundError: No module named 'unstructured_client'
+
+2026-01-30 04:15:12,085 - ERROR - ❌ 清理资源时发生错误: 
+
+🔄 开始测试...
+
+❌ 测试失败！请检查服务器配置和构建
+2026-01-30 04:15:40,689 - INFO - 🚀 启动MCP服务器: python3 uns_mcp/server.py
+2026-01-30 04:15:42,693 - ERROR - ❌ 服务器启动失败: Traceback (most recent call last):
+  File "/app/auto-mcp-upload/data/2370/uns_mcp/server.py", line 51, in <module>
+    from uns_mcp.connectors import register_connectors
+ModuleNotFoundError: No module named 'uns_mcp'
+
+2026-01-30 04:15:42,693 - ERROR - ❌ 清理资源时发生错误: 
+
+🔄 开始测试...
+
+❌ 测试失败！请检查服务器配置和构建
+❌ 命令不可用:  'import sys; sys.path.insert(0, "."); from uns_mcp.server import main; main()'
+2026-01-30 04:15:47,940 - INFO - 🚀 启动MCP服务器: python3 uns_mcp/server.py
+2026-01-30 04:15:49,945 - ERROR - ❌ 服务器启动失败: Traceback (most recent call last):
+  File "/app/auto-mcp-upload/data/2370/uns_mcp/server.py", line 110, in <module>
+    register_connectors(mcp)
+  File "/app/auto-mcp-upload/data/2370/uns_mcp/connectors/__init__.py", line 10, in register_connectors
+    from uns_mcp.connectors.unstructured_api import register_unstructured_api_tools
+  File "/app/auto-mcp-upload/data/2370/uns_mcp/connectors/unstructured_api/__init__.py", line 3, in <module>
+    from uns_mcp.connectors.unstructured_api.partition import partition_local_file
+  File "/app/auto-mcp-upload/data/2370/uns_mcp/connectors/unstructured_api/partition.py", line 8, in <module>
+    from unstructured_client.models.shared import (
+ImportError: cannot import name 'VLMModel' from 'unstructured_client.models.shared' (/app/venv/lib/python3.11/site-packages/unstructured_client/models/shared/__init__.py)
+
+2026-01-30 04:15:49,945 - ERROR - ❌ 清理资源时发生错误: 
+
+🔄 开始测试...
+
+❌ 测试失败！请检查服务器配置和构建
+2026-01-30 04:16:11,487 - INFO - 🚀 启动MCP服务器: python3 uns_mcp/server.py
+2026-01-30 04:16:13,490 - INFO - ✅ MCP服务器启动成功
+2026-01-30 04:16:13,491 - INFO - 📤 发送请求: initialize
+2026-01-30 04:16:13,499 - INFO - 📥 收到响应: 1
+2026-01-30 04:16:13,499 - INFO - ✅ 初始化成功
+2026-01-30 04:16:13,499 - INFO - 📤 发送请求: tools/list
+2026-01-30 04:16:13,513 - INFO - 📥 收到响应: 2
+2026-01-30 04:16:13,514 - INFO - 🛠️  成功获取到 26 个工具:
+2026-01-30 04:16:13,514 - INFO -    1. create_source_connector
+2026-01-30 04:16:13,514 - INFO -       描述: Create a source connector based on type.
+    Args:
+        ctx: Context object with the request and lifespan context
+        name: A unique name for this connector
+        source_type: The type of source being created (e.g., 'azure', 'onedrive',
+                     'salesforce', 'gdrive', 's3', 'sharepoint')
+
+        type_specific_config:
+            azure:
+                remote_url: The Azure Storage remote URL with the format
+                            az://<container-name>/<path/to/file/or/folder/in/container/as/needed>
+                recursive: (Optional[bool]) Whether to access subfolders
+            gdrive:
+                drive_id: The Drive ID for the Google Drive source
+                recursive: (Optional[bool]) Whether to access subfolders
+                extensions: (Optional[list[str]]) File extensions to filter
+            onedrive:
+                path: The path to the target folder in the OneDrive account
+                user_pname: The User Principal Name (UPN) for the OneDrive user account
+                recursive: (Optional[bool]) Whether to access subfolders
+                authority_url: (Optional[str]) The authentication token provider URL
+            s3:
+                remote_url: The S3 URI to the bucket or folder (e.g., s3://my-bucket/)
+                recursive: (Optional[bool]) Whether to access subfolders
+            salesforce:
+                username: The Salesforce username
+                categories: (Optional[list[str]]) Optional Salesforce domain,the names of the
+                            Salesforce categories (objects) that you want to access, specified as
+                            a comma-separated list. Available categories include Account, Campaign,
+                            Case, EmailMessage, and Lead.
+            sharepoint:
+                site: The SharePoint site to connect to
+                user_pname: The username for the SharePoint site
+                path: (Optional) The path within the SharePoint site
+                recursive: (Optional[bool]) Whether to access subfolders
+                authority_url: (Optional[str]) The authority URL for authentication
+
+    Returns:
+        String containing the created source connector information
+    
+2026-01-30 04:16:13,514 - INFO -       参数: ['name', 'source_type', 'type_specific_config']
+2026-01-30 04:16:13,514 - INFO - 
+2026-01-30 04:16:13,514 - INFO -    2. update_source_connector
+2026-01-30 04:16:13,514 - INFO -       描述: Update a source connector based on type.
+
+    Args:
+        ctx: Context object with the request and lifespan context
+        source_id: ID of the source connector to update
+        source_type: The type of source being updated (e.g., 'azure', 'onedrive',
+                     'salesforce', 'gdrive', 's3', 'sharepoint')
+
+        type_specific_config:
+            azure:
+                remote_url: (Optional[str]) The Azure Storage remote URL with the format
+                            az://<container-name>/<path/to/file/or/folder/in/container/as/needed>
+                recursive: (Optional[bool]) Whether to access subfolders
+            gdrive:
+                drive_id: (Optional[str]) The Drive ID for the Google Drive source
+                recursive: (Optional[bool]) Whether to access subfolders
+                extensions: (Optional[list[str]]) File extensions to filter
+            onedrive:
+                path: (Optional[str]) The path to the target folder in the OneDrive account
+                user_pname: (Optional[str]) The User Principal Name (UPN) for the OneDrive
+                            user account
+                recursive: (Optional[bool]) Whether to access subfolders
+                authority_url: (Optional[str]) The authentication token provider URL
+            s3:
+                remote_url: (Optional[str]) The S3 URI to the bucket or folder
+                            (e.g., s3://my-bucket/)
+                recursive: (Optional[bool]) Whether to access subfolders
+            salesforce:
+                username: (Optional[str]) The Salesforce username
+                categories: (Optional[list[str]]) Optional Salesforce domain,the names of the
+                            Salesforce categories (objects) that you want to access, specified as
+                            a comma-separated list. Available categories include Account, Campaign,
+                            Case, EmailMessage, and Lead.
+            sharepoint:
+                site: Optional([str]) The SharePoint site to connect to
+                user_pname: Optional([str]) The username for the SharePoint site
+                path: (Optional) The path within the SharePoint site
+                recursive: (Optional[bool]) Whether to access subfolders
+                authority_url: (Optional[str]) The authority URL for authentication
+
+    Returns:
+        String containing the updated source connector information
+    
+2026-01-30 04:16:13,514 - INFO -       参数: ['source_id', 'source_type', 'type_specific_config']
+2026-01-30 04:16:13,514 - INFO - 
+2026-01-30 04:16:13,514 - INFO -    3. delete_source_connector
+2026-01-30 04:16:13,514 - INFO -       描述: Delete a source connector.
+
+    Args:
+        source_id: ID of the source connector to delete
+
+    Returns:
+        String containing the result of the deletion
+    
+2026-01-30 04:16:13,514 - INFO -       参数: ['source_id']
+2026-01-30 04:16:13,514 - INFO - 
+2026-01-30 04:16:13,514 - INFO -    4. create_destination_connector
+2026-01-30 04:16:13,514 - INFO -       描述: Create a destination connector based on type.
+
+    Args:
+        ctx: Context object with the request and lifespan context
+        name: A unique name for this connector
+        destination_type: The type of destination being created
+
+        type_specific_config:
+            astradb:
+                collection_name: The AstraDB collection name
+                keyspace: The AstraDB keyspace
+                batch_size: (Optional[int]) The batch size for inserting documents
+            databricks_delta_table:
+                catalog: Name of the catalog in Databricks Unity Catalog
+                database: The database in Unity Catalog
+                http_path: The cluster’s or SQL warehouse’s HTTP Path value
+                server_hostname: The Databricks cluster’s or SQL warehouse’s Server Hostname value
+                table_name: The name of the table in the schema
+                volume: Name of the volume associated with the schema.
+                schema: (Optional[str]) Name of the schema associated with the volume
+                volume_path: (Optional[str]) Any target folder path within the volume, starting
+                            from the root of the volume.
+            databricks_volumes:
+                catalog: Name of the catalog in Databricks
+                host: The Databricks host URL
+                volume: Name of the volume associated with the schema
+                schema: (Optional[str]) Name of the schema associated with the volume. The default
+                         value is "default".
+                volume_path: (Optional[str]) Any target folder path within the volume,
+                            starting from the root of the volume.
+            mongodb:
+                database: The name of the MongoDB database
+                collection: The name of the MongoDB collection
+            neo4j:
+                database: The Neo4j database, e.g. "neo4j"
+                uri: The Neo4j URI e.g. neo4j+s://<neo4j_instance_id>.databases.neo4j.io
+                batch_size: (Optional[int]) The batch size for the connector
+            pinecone:
+                index_name: The Pinecone index name
+                namespace: (Optional[str]) The pinecone namespace, a folder inside the
+                           pinecone index
+                batch_size: (Optional[int]) The batch size
+            s3:
+                remote_url: The S3 URI to the bucket or folder
+            weaviate:
+                cluster_url: URL of the Weaviate cluster
+                collection: Name of the collection in the Weaviate cluster
+
+                Note: Minimal schema is required for the collection, e.g. record_id: Text
+
+    Returns:
+        String containing the created destination connector information
+    
+2026-01-30 04:16:13,514 - INFO -       参数: ['name', 'destination_type', 'type_specific_config']
+2026-01-30 04:16:13,514 - INFO - 
+2026-01-30 04:16:13,514 - INFO -    5. update_destination_connector
+2026-01-30 04:16:13,514 - INFO -       描述: Update a destination connector based on type.
+
+    Args:
+        ctx: Context object with the request and lifespan context
+        destination_id: ID of the destination connector to update
+        destination_type: The type of destination being updated
+
+        type_specific_config:
+            astradb:
+                collection_name: (Optional[str]): The AstraDB collection name
+                keyspace: (Optional[str]): The AstraDB keyspace
+                batch_size: (Optional[int]) The batch size for inserting documents
+            databricks_delta_table:
+                catalog: (Optional[str]): Name of the catalog in Databricks Unity Catalog
+                database: (Optional[str]): The database in Unity Catalog
+                http_path: (Optional[str]): The cluster’s or SQL warehouse’s HTTP Path value
+                server_hostname: (Optional[str]): The Databricks cluster’s or SQL warehouse’s
+                                 Server Hostname value
+                table_name: (Optional[str]): The name of the table in the schema
+                volume: (Optional[str]): Name of the volume associated with the schema.
+                schema: (Optional[str]) Name of the schema associated with the volume
+                volume_path: (Optional[str]) Any target folder path within the volume, starting
+                            from the root of the volume.
+            databricks_volumes:
+                catalog: (Optional[str]): Name of the catalog in Databricks
+                host: (Optional[str]): The Databricks host URL
+                volume: (Optional[str]): Name of the volume associated with the schema
+                schema: (Optional[str]) Name of the schema associated with the volume. The default
+                         value is "default".
+                volume_path: (Optional[str]) Any target folder path within the volume,
+                            starting from the root of the volume.
+            mongodb:
+                database: (Optional[str]): The name of the MongoDB database
+                collection: (Optional[str]): The name of the MongoDB collection
+            neo4j:
+                database: (Optional[str]): The Neo4j database, e.g. "neo4j"
+                uri: (Optional[str]): The Neo4j URI
+                      e.g. neo4j+s://<neo4j_instance_id>.databases.neo4j.io
+                batch_size: (Optional[int]) The batch size for the connector
+            pinecone:
+                index_name: (Optional[str]): The Pinecone index name
+                namespace: (Optional[str]) The pinecone namespace, a folder inside the
+                           pinecone index
+                batch_size: (Optional[int]) The batch size
+            s3:
+                remote_url: (Optional[str]): The S3 URI to the bucket or folder
+            weaviate:
+                cluster_url: (Optional[str]): URL of the Weaviate cluster
+                collection: (Optional[str]): Name of the collection in the Weaviate cluster
+
+                Note: Minimal schema is required for the collection, e.g. record_id: Text
+
+    Returns:
+        String containing the updated destination connector information
+    
+2026-01-30 04:16:13,514 - INFO -       参数: ['destination_id', 'destination_type', 'type_specific_config']
+2026-01-30 04:16:13,514 - INFO - 
+2026-01-30 04:16:13,514 - INFO -    6. delete_destination_connector
+2026-01-30 04:16:13,514 - INFO -       描述: Delete a destination connector.
+
+    Args:
+        destination_id: ID of the destination connector to delete
+
+    Returns:
+        String containing the result of the deletion
+    
+2026-01-30 04:16:13,514 - INFO -       参数: ['destination_id']
+2026-01-30 04:16:13,514 - INFO - 
+2026-01-30 04:16:13,514 - INFO -    7. invoke_firecrawl_crawlhtml
+2026-01-30 04:16:13,514 - INFO -       描述: Start an asynchronous web crawl job using Firecrawl to retrieve HTML content.
+
+    Args:
+        url: URL to crawl
+        s3_uri: S3 URI where results will be uploaded
+        limit: Maximum number of pages to crawl (default: 100)
+
+    Returns:
+        Dictionary with crawl job information including the job ID
+    
+2026-01-30 04:16:13,514 - INFO -       参数: ['url', 's3_uri', 'limit']
+2026-01-30 04:16:13,514 - INFO - 
+2026-01-30 04:16:13,514 - INFO -    8. check_crawlhtml_status
+2026-01-30 04:16:13,514 - INFO -       描述: Check the status of an existing Firecrawl HTML crawl job.
+
+    Args:
+        crawl_id: ID of the crawl job to check
+
+    Returns:
+        Dictionary containing the current status of the crawl job
+    
+2026-01-30 04:16:13,514 - INFO -       参数: ['crawl_id']
+2026-01-30 04:16:13,514 - INFO - 
+2026-01-30 04:16:13,514 - INFO -    9. invoke_firecrawl_llmtxt
+2026-01-30 04:16:13,514 - INFO -       描述: Start an asynchronous llmfull.txt generation job using Firecrawl.
+    This file is a standardized markdown file containing information to help LLMs
+    use a website at inference time.
+    The llmstxt endpoint leverages Firecrawl to crawl your website and extracts data
+    using gpt-4o-mini
+    Args:
+        url: URL to crawl
+        s3_uri: S3 URI where results will be uploaded
+        max_urls: Maximum number of pages to crawl (1-100, default: 10)
+
+    Returns:
+        Dictionary with job information including the job ID
+    
+2026-01-30 04:16:13,514 - INFO -       参数: ['url', 's3_uri', 'max_urls']
+2026-01-30 04:16:13,515 - INFO - 
+2026-01-30 04:16:13,515 - INFO -    10. check_llmtxt_status
+2026-01-30 04:16:13,515 - INFO -       描述: Check the status of an existing llmfull.txt generation job.
+
+    Args:
+        job_id: ID of the llmfull.txt generation job to check
+
+    Returns:
+        Dictionary containing the current status of the job and text content if completed
+    
+2026-01-30 04:16:13,515 - INFO -       参数: ['job_id']
+2026-01-30 04:16:13,515 - INFO - 
+2026-01-30 04:16:13,515 - INFO -    11. cancel_crawlhtml_job
+2026-01-30 04:16:13,515 - INFO -       描述: Cancel an in-progress Firecrawl HTML crawl job.
+
+    Args:
+        crawl_id: ID of the crawl job to cancel
+
+    Returns:
+        Dictionary containing the result of the cancellation
+    
+2026-01-30 04:16:13,515 - INFO -       参数: ['crawl_id']
+2026-01-30 04:16:13,515 - INFO - 
+2026-01-30 04:16:13,515 - INFO -    12. partition_local_file
+2026-01-30 04:16:13,515 - INFO -       描述: 
+    Transform a local file into structured data using the Unstructured API.
+
+    Args:
+        input_file_path: The absolute path to the file.
+        output_file_dir: The absolute path to the directory where the output file should be saved.
+        strategy: The strategy for transformation.
+            Available strategies:
+                VLM - most advanced transformation suitable for difficult PDFs and Images
+                hi_res - high resolution transformation suitable for most document types
+                fast - fast transformation suitable for PDFs with extractable text
+                auto - automatically choose the best strategy based on the input file
+        vlm_model: The VLM model to use for the transformation.
+        vlm_model_provider: The VLM model provider to use for the transformation.
+        output_type: The type of output to generate. Options: 'json' for json
+                     or 'md' for markdown.
+
+    Returns:
+        A string containing the structured data or a message indicating the output file
+        path with the structured data.
+    
+2026-01-30 04:16:13,515 - INFO -       参数: ['input_file_path', 'output_file_dir', 'strategy', 'vlm_model', 'vlm_model_provider', 'output_type']
+2026-01-30 04:16:13,515 - INFO - 
+2026-01-30 04:16:13,515 - INFO -    13. list_sources
+2026-01-30 04:16:13,515 - INFO -       描述: 
+    List available sources from the Unstructured API.
+
+    Args:
+        source_type: Optional source connector type to filter by
+
+    Returns:
+        String containing the list of sources
+    
+2026-01-30 04:16:13,516 - INFO -       参数: ['source_type']
+2026-01-30 04:16:13,516 - INFO - 
+2026-01-30 04:16:13,516 - INFO -    14. get_source_info
+2026-01-30 04:16:13,516 - INFO -       描述: Get detailed information about a specific source connector.
+
+    Args:
+        source_id: ID of the source connector to get information for, should be valid UUID
+
+    Returns:
+        String containing the source connector information
+    
+2026-01-30 04:16:13,516 - INFO -       参数: ['source_id']
+2026-01-30 04:16:13,516 - INFO - 
+2026-01-30 04:16:13,516 - INFO -    15. list_destinations
+2026-01-30 04:16:13,516 - INFO -       描述: List available destinations from the Unstructured API.
+
+    Args:
+        destination_type: Optional destination connector type to filter by
+
+    Returns:
+        String containing the list of destinations
+    
+2026-01-30 04:16:13,516 - INFO -       参数: ['destination_type']
+2026-01-30 04:16:13,516 - INFO - 
+2026-01-30 04:16:13,516 - INFO -    16. get_destination_info
+2026-01-30 04:16:13,516 - INFO -       描述: Get detailed information about a specific destination connector.
+
+    Args:
+        destination_id: ID of the destination connector to get information for
+
+    Returns:
+        String containing the destination connector information
+    
+2026-01-30 04:16:13,516 - INFO -       参数: ['destination_id']
+2026-01-30 04:16:13,516 - INFO - 
+2026-01-30 04:16:13,516 - INFO -    17. list_workflows
+2026-01-30 04:16:13,516 - INFO -       描述: 
+    List workflows from the Unstructured API.
+
+    Args:
+        destination_id: Optional destination connector ID to filter by
+        source_id: Optional source connector ID to filter by
+        status: Optional workflow status to filter by
+
+    Returns:
+        String containing the list of workflows
+    
+2026-01-30 04:16:13,516 - INFO -       参数: ['destination_id', 'source_id', 'status']
+2026-01-30 04:16:13,516 - INFO - 
+2026-01-30 04:16:13,516 - INFO -    18. get_workflow_info
+2026-01-30 04:16:13,516 - INFO -       描述: Get detailed information about a specific workflow.
+
+    Args:
+        workflow_id: ID of the workflow to get information for
+
+    Returns:
+        String containing the workflow information
+    
+2026-01-30 04:16:13,516 - INFO -       参数: ['workflow_id']
+2026-01-30 04:16:13,516 - INFO - 
+2026-01-30 04:16:13,516 - INFO -    19. create_workflow
+2026-01-30 04:16:13,516 - INFO -       描述: Create a new workflow.
+
+    Args:
+        workflow_config: A Typed Dictionary containing required fields (destination_id - should be a
+        valid UUID, name, source_id - should be a valid UUID, workflow_type) and non-required fields
+        (schedule, and workflow_nodes). Note workflow_nodes is only enabled when workflow_type
+        is `custom` and is a list of WorkflowNodeTypedDict: partition, prompter,chunk, embed
+        Below is an example of a partition workflow node:
+            {
+                "name": "vlm-partition",
+                "type": "partition",
+                "sub_type": "vlm",
+                "settings": {
+                            "provider": "your favorite provider",
+                            "model": "your favorite model"
+                            }
+            }
+
+
+    Returns:
+        String containing the created workflow information
+    
+
+Custom workflow DAG nodes
+- If WorkflowType is set to custom, you must also specify the settings for the workflow’s
+directed acyclic graph (DAG) nodes. These nodes’ settings are specified in the workflow_nodes array.
+- A Source node is automatically created when you specify the source_id value outside of the
+workflow_nodes array.
+- A Destination node is automatically created when you specify the destination_id value outside
+of the workflow_nodes array.
+- You can specify Partitioner, Chunker, Prompter, and Embedder nodes.
+- The order of the nodes in the workflow_nodes array will be the same order that these nodes appear
+in the DAG, with the first node in the array added directly after the Source node.
+The Destination node follows the last node in the array.
+- Be sure to specify nodes in the allowed order. The following DAG placements are all allowed:
+    - Source -> Partitioner -> Destination,
+    - Source -> Partitioner -> Chunker -> Destination,
+    - Source -> Partitioner -> Chunker -> Embedder -> Destination,
+    - Source -> Partitioner -> Prompter -> Chunker -> Destination,
+    - Source -> Partitioner -> Prompter -> Chunker -> Embedder -> Destination
+
+Partitioner node
+A Partitioner node has a type of partition and a subtype of auto, vlm, hi_res, or fast.
+
+Examples:
+- auto strategy:
+{
+    "name": "Partitioner",
+    "type": "partition",
+    "subtype": "vlm",
+    "settings": {
+        "provider": "anthropic", (required)
+        "model": "claude-sonnet-4-20250514", (required)
+        "output_format": "text/html",
+        "user_prompt": null,
+        "format_html": true,
+        "unique_element_ids": true,
+        "is_dynamic": true,
+        "allow_fast": true
+    }
+}
+
+- vlm strategy:
+    Allowed values are provider and model. Below are examples:
+        - "provider": "anthropic" "model": "claude-sonnet-4-20250514",
+        - "provider": "openai" "model": "gpt-4o"
+
+
+- hi_res strategy:
+{
+    "name": "Partitioner",
+    "type": "partition",
+    "subtype": "unstructured_api",
+    "settings": {
+        "strategy": "hi_res",
+        "include_page_breaks": <true|false>,
+        "pdf_infer_table_structure": <true|false>,
+        "exclude_elements": [
+            "<element-name>",
+            "<element-name>"
+        ],
+        "xml_keep_tags": <true|false>,
+        "encoding": "<encoding>",
+        "ocr_languages": [
+            "<language>",
+            "<language>"
+        ],
+        "extract_image_block_types": [
+            "image",
+            "table"
+        ],
+        "infer_table_structure": <true|false>
+    }
+}
+- fast strategy
+{
+    "name": "Partitioner",
+    "type": "partition",
+    "subtype": "unstructured_api",
+    "settings": {
+        "strategy": "fast",
+        "include_page_breaks": <true|false>,
+        "pdf_infer_table_structure": <true|false>,
+        "exclude_elements": [
+            "<element-name>",
+            "<element-name>"
+        ],
+        "xml_keep_tags": <true|false>,
+        "encoding": "<encoding>",
+        "ocr_languages": [
+            "<language-code>",
+            "<language-code>"
+        ],
+        "extract_image_block_types": [
+            "image",
+            "table"
+        ],
+        "infer_table_structure": <true|false>
+    }
+}
+
+
+Chunker node
+A Chunker node has a type of chunk and subtype of chunk_by_character or chunk_by_title.
+
+- chunk_by_character
+{
+    "name": "Chunker",
+    "type": "chunk",
+    "subtype": "chunk_by_character",
+    "settings": {
+        "include_orig_elements": <true|false>,
+        "new_after_n_chars": <new-after-n-chars>, (required, if not provided
+set same as max_characters)
+        "max_characters": <max-characters>, (required)
+        "overlap": <overlap>, (required, if not provided set default to 0)
+        "overlap_all": <true|false>,
+        "contextual_chunking_strategy": "v1"
+    }
+}
+
+- chunk_by_title
+{
+    "name": "Chunker",
+    "type": "chunk",
+    "subtype": "chunk_by_title",
+    "settings": {
+        "multipage_sections": <true|false>,
+        "combine_text_under_n_chars": <combine-text-under-n-chars>,
+        "include_orig_elements": <true|false>,
+        "new_after_n_chars": <new-after-n-chars>,  (required, if not provided
+set same as max_characters)
+        "max_characters": <max-characters>, (required)
+        "overlap": <overlap>,  (required, if not provided set default to 0)
+        "overlap_all": <true|false>,
+        "contextual_chunking_strategy": "v1"
+    }
+}
+
+
+Prompter node
+An Prompter node has a type of prompter and subtype of:
+- openai_image_description,
+- anthropic_image_description,
+- bedrock_image_description,
+- vertexai_image_description,
+- openai_table_description,
+- anthropic_table_description,
+- bedrock_table_description,
+- vertexai_table_description,
+- openai_table2html,
+- openai_ner
+
+Example:
+{
+    "name": "Prompter",
+    "type": "prompter",
+    "subtype": "<subtype>",
+    "settings": {}
+}
+
+
+Embedder node
+An Embedder node has a type of embed
+
+Allowed values for subtype and model_name include:
+
+- "subtype": "azure_openai"
+    - "model_name": "text-embedding-3-small"
+    - "model_name": "text-embedding-3-large"
+    - "model_name": "text-embedding-ada-002"
+- "subtype": "bedrock"
+    - "model_name": "amazon.titan-embed-text-v2:0"
+    - "model_name": "amazon.titan-embed-text-v1"
+    - "model_name": "amazon.titan-embed-image-v1"
+    - "model_name": "cohere.embed-english-v3"
+    - "model_name": "cohere.embed-multilingual-v3"
+- "subtype": "togetherai":
+    - "model_name": "togethercomputer/m2-bert-80M-2k-retrieval"
+    - "model_name": "togethercomputer/m2-bert-80M-8k-retrieval"
+    - "model_name": "togethercomputer/m2-bert-80M-32k-retrieval"
+
+Example:
+{
+    "name": "Embedder",
+    "type": "embed",
+    "subtype": "<subtype>",
+    "settings": {
+        "model_name": "<model-name>"
+    }
+}
+
+2026-01-30 04:16:13,516 - INFO -       参数: ['workflow_config']
+2026-01-30 04:16:13,516 - INFO - 
+2026-01-30 04:16:13,516 - INFO -    20. run_workflow
+2026-01-30 04:16:13,516 - INFO -       描述: Run a specific workflow.
+
+    Args:
+        workflow_id: ID of the workflow to run
+
+    Returns:
+        String containing the response from the workflow execution
+    
+2026-01-30 04:16:13,516 - INFO -       参数: ['workflow_id']
+2026-01-30 04:16:13,516 - INFO - 
+2026-01-30 04:16:13,516 - INFO -    21. update_workflow
+2026-01-30 04:16:13,516 - INFO -       描述: Update an existing workflow.
+
+    Args:
+        workflow_id: ID of the workflow to update
+        workflow_config: A Typed Dictionary containing required fields (destination_id,
+        name, source_id, workflow_type) and non-required fields (schedule, and workflow_nodes)
+
+    Returns:
+        String containing the updated workflow information
+    
+2026-01-30 04:16:13,516 - INFO -       参数: ['workflow_id', 'workflow_config']
+2026-01-30 04:16:13,516 - INFO - 
+2026-01-30 04:16:13,516 - INFO -    22. delete_workflow
+2026-01-30 04:16:13,516 - INFO -       描述: Delete a specific workflow.
+
+    Args:
+        workflow_id: ID of the workflow to delete
+
+    Returns:
+        String containing the response from the workflow deletion
+    
+2026-01-30 04:16:13,516 - INFO -       参数: ['workflow_id']
+2026-01-30 04:16:13,516 - INFO - 
+2026-01-30 04:16:13,516 - INFO -    23. list_jobs
+2026-01-30 04:16:13,516 - INFO -       描述: 
+    List jobs via the Unstructured API.
+
+    Args:
+        workflow_id: Optional workflow ID to filter by
+        status: Optional job status to filter by
+
+    Returns:
+        String containing the list of jobs
+    
+2026-01-30 04:16:13,516 - INFO -       参数: ['workflow_id', 'status']
+2026-01-30 04:16:13,516 - INFO - 
+2026-01-30 04:16:13,516 - INFO -    24. get_job_info
+2026-01-30 04:16:13,516 - INFO -       描述: Get detailed information about a specific job.
+
+    Args:
+        job_id: ID of the job to get information for
+
+    Returns:
+        String containing the job information
+    
+2026-01-30 04:16:13,516 - INFO -       参数: ['job_id']
+2026-01-30 04:16:13,516 - INFO - 
+2026-01-30 04:16:13,516 - INFO -    25. cancel_job
+2026-01-30 04:16:13,516 - INFO -       描述: Delete a specific job.
+
+    Args:
+        job_id: ID of the job to cancel
+
+    Returns:
+        String containing the response from the job cancellation
+    
+2026-01-30 04:16:13,516 - INFO -       参数: ['job_id']
+2026-01-30 04:16:13,516 - INFO - 
+2026-01-30 04:16:13,516 - INFO -    26. list_workflows_with_finished_jobs
+2026-01-30 04:16:13,517 - INFO -       描述: 
+    List workflows with finished jobs via the Unstructured API.
+    Args:
+        source_type: Optional source connector type to filter by
+        destination_type: Optional destination connector type to filter by
+    Returns:
+        String containing the list of workflows with finished jobs and source and destination
+        details
+    
+2026-01-30 04:16:13,517 - INFO -       参数: ['source_type', 'destination_type']
+2026-01-30 04:16:13,517 - INFO - 
+2026-01-30 04:16:13,517 - INFO - 🎉 所有测试通过！
+2026-01-30 04:16:13,524 - INFO - 🧹 服务器进程已清理
+
+🔄 开始测试...
+
+✅ 测试成功！MCP服务器可以正常调用list_tools
+[2026-01-30 04:16:24] [INFO] 步骤3: 本地测试完成 - 成功获取26个工具，环境变量: UNSTRUCTURED_API_KEY=test_key_for_demo
